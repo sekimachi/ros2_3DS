@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=400">
+<title>ros2_3DS</title>
+<link rel="stylesheet" href="/style.css">
+<noscript><style>#top,#bottom{height:auto;overflow:visible}</style></noscript>
+</head>
+<body{{BODY_CLASS}}>
+<div id="top">
+<header>
+<span id="conn">接続成功</span> <span class="ver">v{{VERSION}}</span>
+</header>
+<main>
+<div id="selName">{{SELNAME}}</div>
+<div id="kind">{{KIND}}</div>
+<div id="result" class="st"{{STATUS_STYLE}}>{{STATUS}}</div>
+</main>
+</div>
+<div id="bottom">
+<select id="topicSelect"{{NAV_STYLE}}>
+{{TOPIC_OPTIONS}}
+</select>
+{{SECTIONS}}
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
+<!--T:OPTION-->
+<option value="sec-{{ANCHOR}}" data-kind="{{KIND}}"{{SELECTED}}>{{TOPIC}}</option>
+<!--/T:OPTION-->
+<!--T:SECTION-->
+<section class="panel" id="sec-{{ANCHOR}}">
+<h2>{{TOPIC}}</h2>
+{{BODY}}
+</section>
+<!--/T:SECTION-->
+<!--T:FORM-->
+<form class="{{FORM_CLASS}}" action="{{ACTION}}" method="get">
+<input type="hidden" name="{{HIDDEN_NAME}}" value="{{TOPIC}}">
+<table>
+{{FIELDS}}
+</table>
+<input class="btn" type="submit" value="{{SUBMIT}}">
+</form>
+<!--/T:FORM-->
+<!--T:FIELD_TEXT-->
+<td class="fn">{{NAME}}</td><td class="fv"><input type="text" name="{{NAME}}" value="{{VALUE}}" data-kind="{{KIND}}"></td>
+<!--/T:FIELD_TEXT-->
+<!--T:FIELD_BOOL-->
+<td class="fn">{{NAME}}</td><td class="fv"><select name="{{NAME}}"><option value="true"{{TRUE_SELECTED}}>True</option><option value="false"{{FALSE_SELECTED}}>False</option></select></td>
+<!--/T:FIELD_BOOL-->
+<!--T:NO_TYPE-->
+<p>型が無い: {{TYPE}}</p>
+<!--/T:NO_TYPE-->
